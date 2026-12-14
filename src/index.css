@@ -54,3 +54,19 @@ a { transition: color .2s ease, border-color .2s ease, background-color .2s ease
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Consistent feedback for pointer, touch and keyboard users. */
+.touch-manipulation { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid rgba(103, 232, 249, .9);
+  outline-offset: 4px;
+}
+@media (hover: none) {
+  .group:active .group-active\:translate-x-1 { transform: translateX(.25rem); }
+  .group:active .group-active\:text-cyan-200 { color: rgb(165 243 252); }
+}
+@media (max-width: 767px) {
+  html { scroll-padding-top: 5.5rem; }
+  section[id] { scroll-margin-top: 5.25rem; }
+}
