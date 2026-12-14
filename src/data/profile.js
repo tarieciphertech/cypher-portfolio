@@ -16,19 +16,72 @@ export const profile = {
 };
 
 export const skills = [
-  "Web Development", "React", "JavaScript", "Python", "FastAPI", "Flask",
+  "Web Development", "React", "JavaScript", "TypeScript", "Python", "FastAPI", "Flask",
   "Business Systems", "PostgreSQL", "SQLite", "REST APIs", "API Integration",
-  "Linux", "Docker", "Cloud Infrastructure", "AWS", "GitHub", "Networking",
-  "Cybersecurity", "Tailwind CSS", "IT Support", "Technical Troubleshooting"
+  "Linux", "Docker", "Cloud Infrastructure", "Oracle Cloud", "AWS", "GitHub",
+  "Networking", "Cybersecurity", "Tailwind CSS", "IT Support", "Technical Troubleshooting"
 ];
 
 export const projects = [
-  { title: "JobBoard Platform", category: "Business Platform", image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80", desc: "A recruitment and job-search platform designed around real business workflows, administration, SEO, and notifications.", stack: ["Flask", "PostgreSQL", "JavaScript"], status: "Built & deployed" },
-  { title: "MeritMatrix Pro", category: "School Management", image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80", desc: "A full-stack school management system with structured people, enrollment, permissions, and academic workflows.", stack: ["FastAPI", "React", "PostgreSQL"], status: "MVP" },
-  { title: "Cypher Technologies", category: "Company Website", image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80", desc: "A modern business presence for software, web development, cybersecurity, cloud, networking, and IT support services.", stack: ["React", "Vite", "Tailwind"], status: "Live" },
-  { title: "MiniFlix LAN", category: "Media System", image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80", desc: "A LAN-oriented media streaming concept built for local networks and efficient delivery of video content.", stack: ["Python", "Flask", "HLS"], status: "Prototype" },
-  { title: "Internet Café Portal", category: "Network Software", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80", desc: "A captive-portal style system for managing sessions, access time, and administration in local network environments.", stack: ["Flask", "SQLite", "Linux"], status: "Built" },
-  { title: "Network Provider Checker", category: "Developer Tool", image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80", desc: "A lightweight Python utility for identifying mobile network providers from phone-number prefixes.", stack: ["Python", "CLI"], status: "Utility" },
+  {
+    title: "Workspace Hub",
+    category: "Company Operations Platform",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+    desc: "An internal operations workspace for Synexis Technologies, bringing projects, tasks, sales follow-ups, finance planning, quality assurance, approvals and governance into one place.",
+    stack: ["React", "Vite", "Operations", "Governance"],
+    status: "In development",
+    sourceUrl: "https://github.com/tarieciphertech/The-Workspace-hub"
+  },
+  {
+    title: "Fit District",
+    category: "Fitness Marketplace",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    desc: "A fitness marketplace foundation built for the Zimbabwean market, with a hybrid marketplace approach and a modern Next.js application.",
+    stack: ["Next.js", "React", "Supabase", "TypeScript"],
+    status: "Preview",
+    liveUrl: "https://fit-district.vercel.app",
+    sourceUrl: "https://github.com/Moyoshelton/fit-district"
+  },
+  {
+    title: "Watchaa Stylaa",
+    category: "Fashion & Streetwear",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80",
+    desc: "A Zimbabwe-rooted streetwear showcase with a visual product gallery, category filters, full-size image viewing and a saved-selection enquiry flow.",
+    stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    status: "Demo live",
+    liveUrl: "https://tarieciphertech.github.io/Watchaa-stylaa/",
+    sourceUrl: "https://github.com/tarieciphertech/Watchaa-stylaa"
+  },
+  {
+    title: "PremiumAuto",
+    category: "Automotive Website",
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+    desc: "A premium automotive website concept with vehicle imagery, polished presentation, responsive layouts and smooth visual transitions.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    status: "Demo live",
+    liveUrl: "https://tarieciphertech.github.io/PremiumAuto-/",
+    sourceUrl: "https://github.com/tarieciphertech/PremiumAuto-"
+  },
+  {
+    title: "HomeBridge",
+    category: "Property Rental Platform",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80",
+    desc: "A rental discovery platform connecting landlords and students, with dedicated landlord, student and administration workflows.",
+    stack: ["React", "Python", "PostgreSQL", "Docker"],
+    status: "Live",
+    liveUrl: "https://homebridge.cyphertech.co.zw",
+    sourceUrl: "https://github.com/tarieciphertech/homebridge"
+  },
+  {
+    title: "MeritMatrix Pro",
+    category: "School Management",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+    desc: "A school management system covering administration, learner and staff records, academic workflows, role-based access and reporting.",
+    stack: ["FastAPI", "React", "PostgreSQL", "Docker"],
+    status: "Live",
+    liveUrl: "https://meritmatrix.cyphertech.co.zw/",
+    sourceUrl: "https://github.com/tarieciphertech/meritmatrix-pro"
+  },
 ];
 
 export const services = [
