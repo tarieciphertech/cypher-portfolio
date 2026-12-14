@@ -13,12 +13,12 @@ import {
 import SectionTitle from "./SectionTitle";
 
 const services = [
-  { name: "Web Development", icon: Code2, tone: "from-cyan-400/20 via-blue-500/10", accent: "#67e8f9" },
-  { name: "Business Systems", icon: Workflow, tone: "from-violet-400/20 via-indigo-500/10", accent: "#c4b5fd" },
+  { name: "Web Development", icon: Code2, image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=240&h=240&q=80", tone: "from-cyan-400/20 via-blue-500/10", accent: "#67e8f9" },
+  { name: "Business Systems", icon: Workflow, image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=240&h=240&q=80", tone: "from-violet-400/20 via-indigo-500/10", accent: "#c4b5fd" },
   { name: "Python APIs", icon: Braces, tone: "from-blue-400/20 via-sky-500/10", accent: "#7dd3fc" },
-  { name: "Cybersecurity", icon: ShieldCheck, tone: "from-emerald-400/20 via-teal-500/10", accent: "#6ee7b7" },
+  { name: "Cybersecurity", icon: ShieldCheck, image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=240&h=240&q=80", tone: "from-emerald-400/20 via-teal-500/10", accent: "#6ee7b7" },
   { name: "Linux", icon: Terminal, tone: "from-sky-400/20 via-cyan-500/10", accent: "#7dd3fc" },
-  { name: "Cloud", icon: Cloud, tone: "from-indigo-400/20 via-violet-500/10", accent: "#a5b4fc" },
+  { name: "Cloud", icon: Cloud, image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=240&h=240&q=80", tone: "from-indigo-400/20 via-violet-500/10", accent: "#a5b4fc" },
   { name: "Networking", icon: Network, tone: "from-cyan-400/20 via-teal-500/10", accent: "#67e8f9" },
   { name: "IT Support", icon: LifeBuoy, tone: "from-fuchsia-400/20 via-violet-500/10", accent: "#e9a8ff" },
 ];
@@ -49,6 +49,21 @@ function ServiceCard({ service, index, scrollYProgress, reduceMotion }) {
           <span className="font-mono text-xs tracking-[0.2em] text-cyan-200/70 sm:text-sm">
             {String(index + 1).padStart(2, "0")}
           </span>
+          {service.image && (
+            <motion.div
+              whileHover={reduceMotion ? undefined : { scale: 1.06, y: -2 }}
+              transition={{ type: "spring", stiffness: 240, damping: 18 }}
+              className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/5 shadow-[0_10px_28px_rgba(0,0,0,0.35)] sm:h-16 sm:w-16 sm:rounded-2xl"
+            >
+              <img
+                src={service.image}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-110 group-hover:opacity-100"
+              />
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#050814]/45 via-transparent to-white/10" />
+            </motion.div>
+          )}
           <motion.div
             whileHover={reduceMotion ? undefined : { rotate: -7, scale: 1.08, y: -3 }}
             transition={{ type: "spring", stiffness: 260, damping: 14 }}
