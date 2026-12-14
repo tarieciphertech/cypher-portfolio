@@ -74,9 +74,12 @@ export default function Projects() {
               </div>
               <h3 className="mb-3 text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200 group-active:text-cyan-200">{project.title}</h3>
               <p className="flex-1 text-sm leading-7 text-gray-400">{project.desc}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <span key={item} className="rounded-full border border-white/10 bg-white/[0.045] px-3 py-1.5 text-[10px] text-gray-300">{item}</span>
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/[0.07] pt-4">
+                {project.stack.map((item, stackIndex) => (
+                  <span key={item} className="inline-flex items-center gap-2 text-[10px] tracking-wide text-gray-400">
+                    {stackIndex > 0 && <span className="h-1 w-1 rounded-full bg-cyan-300/50" aria-hidden="true" />}
+                    {item}
+                  </span>
                 ))}
               </div>
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
