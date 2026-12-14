@@ -80,7 +80,7 @@ export default function Services() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="services" className="relative overflow-clip px-5 py-24 sm:px-6 md:py-36">
+    <section id="services" className="relative px-5 py-24 sm:px-6 md:py-36">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -left-48 top-1/4 h-[28rem] w-[28rem] rounded-full bg-cyan-500/[0.07] blur-[130px]" />
         <div className="absolute -right-48 bottom-0 h-[30rem] w-[30rem] rounded-full bg-violet-500/[0.08] blur-[140px]" />
@@ -98,17 +98,12 @@ export default function Services() {
           </span>
         </div>
 
-        <div className="relative isolate">
+        <div className="relative">
           {reasons.map((item, index) => (
-            <motion.article
+            <article
               key={item.number}
-              initial={reduceMotion ? false : { opacity: 0, y: 56, scale: 0.965 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.72, delay: reduceMotion ? 0 : 0.04, ease: [0.19, 1, 0.22, 1] }}
-              whileHover={reduceMotion ? undefined : { y: -4 }}
-              style={{ zIndex: index + 1, top: `calc(5rem + ${index * 12}px)` }}
-              className="group sticky mb-5 min-h-[430px] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#090b13]/[0.97] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.58)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-500 hover:border-cyan-200/30 hover:shadow-[0_32px_100px_rgba(0,0,0,0.68),0_0_45px_rgba(34,211,238,0.07)] sm:min-h-[390px] sm:p-9 lg:min-h-[370px] lg:p-12"
+              style={{ zIndex: index + 1, top: `calc(5rem + ${index * 16}px)` }}
+              className="group sticky mb-6 min-h-[430px] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#090b13]/[0.97] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.58)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-500 hover:border-cyan-200/30 hover:shadow-[0_32px_100px_rgba(0,0,0,0.68),0_0_45px_rgba(34,211,238,0.07)] sm:min-h-[420px] sm:p-9 lg:min-h-[390px] lg:p-12"
             >
               <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${item.accent} opacity-80 transition-opacity duration-700 group-hover:opacity-100`} />
               <div className={`pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full ${item.glow} opacity-30 blur-[100px] transition-all duration-700 group-hover:scale-125 group-hover:opacity-60`} />
@@ -161,7 +156,7 @@ export default function Services() {
                   </a>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
 
