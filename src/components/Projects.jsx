@@ -19,17 +19,17 @@ function ProjectPreview({ project }) {
         className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045] group-active:scale-[1.025]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#080611] via-[#080611]/5 to-black/10" />
-      <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+      <div className="absolute left-4 top-4 flex items-center gap-2 border-l border-white/35 bg-black/35 py-1 pl-3 pr-2 backdrop-blur-md">
         {project.liveUrl ? (
           <>
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Live-site preview</span>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/90">Live-site preview</span>
           </>
         ) : (
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/75">In development</span>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/75">In development</span>
         )}
       </div>
       <span className="absolute bottom-4 right-4 font-mono text-[10px] tracking-[0.2em] text-white/70">
