@@ -5,8 +5,6 @@ import { profile as me } from "../data/profile";
 import AnimatedBackground from "./AnimatedBackground";
 import TypingRoles from "./TypingRoles";
 
-const tech = ["Web Development", "Business Systems", "Python APIs", "Cybersecurity", "Linux", "Cloud", "Networking", "IT Support"];
-
 export default function Hero() {
   const socials = [
     [me.github, FaGithub, "GitHub"],
@@ -35,11 +33,8 @@ export default function Hero() {
           <h2 className="text-xl md:text-2xl mt-7 text-gray-100 font-semibold">Software Developer • Business Systems • Cybersecurity • IT Infrastructure in Botswana</h2>
           <p className="text-gray-400 mt-5 text-lg leading-8 max-w-2xl">Based in Tlokweng near Gaborone, Botswana, I build websites, business systems, APIs and secure digital infrastructure — and help businesses solve networking, Linux, cloud and IT problems.</p>
           <TypingRoles />
-          <div className="flex flex-wrap gap-2.5 mt-7">
-            {tech.map((item) => <span key={item} className="px-3.5 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">{item}</span>)}
-          </div>
           <div className="flex flex-wrap gap-4 mt-9">
-            <a href="#projects" className="px-7 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 transition font-semibold glow">Explore my work →</a>
+            <a href="#projects" className="px-7 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 transition font-semibold glow">View selected projects →</a>
             <a href="#contact" className="px-7 py-3.5 rounded-xl border border-white/15 hover:border-cyan-400/50 hover:bg-white/5 transition font-semibold">Let's talk</a>
           </div>
         </motion.div>
