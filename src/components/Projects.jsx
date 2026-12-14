@@ -1,8 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { projects } from "../data/profile";
 import SectionTitle from "./SectionTitle";
 
 export default function Projects() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="projects" className="py-28 px-6">
       <div className="max-w-7xl mx-auto">
@@ -10,11 +12,12 @@ export default function Projects() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <motion.article
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 34, scale: 0.985 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.05 }}
-              whileHover={{ y: -8 }}
+              transition={{ duration: 0.7, delay: index * 0.07, ease: [0.19, 1, 0.22, 1] }}
+              whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.99 }}
               className="group glass rounded-3xl p-7 flex flex-col min-h-[390px] border-white/10 hover:border-cyan-400/30 transition-colors"
               key={project.title}
             >
