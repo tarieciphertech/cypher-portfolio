@@ -63,6 +63,26 @@ export const projects = [
     sourceUrl: "https://github.com/tarieciphertech/PremiumAuto-"
   },
   {
+    title: "SHEIN with Rejo",
+    category: "E-commerce & Order Management",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80",
+    desc: "An e-commerce order-management platform for SHEIN with Rejo, with customer and order records, item-level order details, proof-of-payment uploads, status tracking and an administration workflow.",
+    stack: ["React", "Node.js", "PostgreSQL", "Render"],
+    status: "Live",
+    liveUrl: "https://shopwithrejo.cyphertech.co.zw",
+    sourceUrl: "https://github.com/tarieciphertech/shein-with-rejo"
+  },
+  {
+    title: "LAMARIS",
+    category: "Real Estate & Construction",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    desc: "A digital presence and property-listings platform for a Masvingo real-estate and construction business, featuring property discovery, detailed listings, enquiries and an administration dashboard.",
+    stack: ["Vite", "JavaScript", "REST API", "Render"],
+    status: "Live",
+    liveUrl: "https://lamaris.cyphertech.co.zw/",
+    sourceUrl: "https://github.com/tarieciphertech/LAMARIS-FITTING-AND-CONSTRUCTION-SERVICES"
+  },
+  {
     title: "HomeBridge",
     category: "Property Rental Platform",
     image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80",
