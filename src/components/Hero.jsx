@@ -44,11 +44,11 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="relative flex justify-center">
+        <motion.div initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="relative flex flex-col items-center justify-center">
           <div className="absolute w-[min(82vw,470px)] h-[min(82vw,470px)] rounded-full border border-purple-500/50 shadow-[0_0_100px_#8b5cf655]" />
           <div className="absolute w-[min(68vw,390px)] h-[min(68vw,390px)] rounded-full border border-cyan-400/20" />
           <img src={profile} alt={me.name} className="relative w-[min(70vw,410px)] h-[min(70vw,410px)] rounded-full object-cover object-center border-4 border-purple-400 shadow-[0_0_70px_#8b5cf6]" />
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 glass rounded-2xl px-5 py-4 w-72 hidden sm:block">
+          <div className="relative sm:absolute sm:-bottom-4 sm:left-1/2 sm:-translate-x-1/2 glass rounded-2xl px-5 py-4 w-[min(82vw,18rem)] sm:w-72 mt-6 sm:mt-0 z-10">
             <p className="text-green-400 font-mono text-sm">cypher@portfolio:~$ whoami</p>
             <p className="font-mono text-purple-300 mt-1">{me.name}</p>
             <p className="text-gray-500 text-xs mt-2">Software • Systems • Security • IT</p>
