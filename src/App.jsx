@@ -28,7 +28,7 @@ function ScrollProgress() {
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-[#05020a] text-white overflow-hidden">
+    <main className="min-h-screen bg-[#05020a] text-white overflow-x-clip">
       <ScrollProgress />
       <Navbar />
       <Hero />
