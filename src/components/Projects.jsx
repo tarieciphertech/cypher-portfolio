@@ -16,7 +16,7 @@ function ProjectPreview({ project }) {
         alt={`${project.title} live website preview`}
         loading="lazy"
         onError={() => { if (!fallback) setFallback(true); }}
-        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045] group-active:scale-[1.025]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#080611] via-[#080611]/5 to-black/10" />
       <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
@@ -64,14 +64,15 @@ export default function Projects() {
               viewport={{ once: true, amount: 0.16 }}
               transition={{ duration: 0.68, delay: index * 0.075, ease: [0.19, 1, 0.22, 1] }}
               whileHover={reduceMotion ? undefined : { y: -8 }}
-              className="group glass flex min-h-[510px] flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.09] p-6 transition-colors duration-300 hover:border-cyan-300/35 hover:bg-white/[0.055]"
+              whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+              className="group glass flex min-h-[510px] flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.09] p-6 transition-colors duration-300 hover:border-cyan-300/35 hover:bg-white/[0.055] active:border-cyan-300/50"
             >
               <ProjectPreview project={{ ...project, index: index + 1 }} />
               <div className="mb-4 flex items-center justify-between gap-3">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.19em] text-cyan-300">{project.category}</span>
                 <span className="text-[10px] text-gray-500">{project.status}</span>
               </div>
-              <h3 className="mb-3 text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200">{project.title}</h3>
+              <h3 className="mb-3 text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200 group-active:text-cyan-200">{project.title}</h3>
               <p className="flex-1 text-sm leading-7 text-gray-400">{project.desc}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
@@ -80,7 +81,7 @@ export default function Projects() {
               </div>
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
                 {project.liveUrl ? (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 transition-colors hover:text-white">
+                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 transition-colors hover:text-white active:text-cyan-200">
                     Explore live project <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
