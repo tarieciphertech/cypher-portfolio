@@ -57,8 +57,12 @@ export default function Projects() {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
-            <motion.article
+            <div
               key={project.title}
+              className={reduceMotion ? "" : "project-float"}
+              style={{ animationDelay: reduceMotion ? undefined : `${index * 0.65}s` }}
+            >
+            <motion.article
               initial={reduceMotion ? false : { opacity: 0, y: 38, scale: 0.975 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.16 }}
@@ -97,6 +101,7 @@ export default function Projects() {
                 )}
               </div>
             </motion.article>
+            </div>
           ))}
         </div>
       </div>
