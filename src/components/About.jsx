@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "framer-motion";
 import SectionTitle from "./SectionTitle";
 
 const highlights = [
@@ -6,7 +7,7 @@ const highlights = [
   ["03", "Protect", "Security-minded engineering and practical system hardening."],
 ];
 
-export default function About() {
+export default function About() {\n  const reduceMotion = useReducedMotion();
   return (
     <section id="about" className="py-28 px-6">
       <div className="max-w-7xl mx-auto">
@@ -18,7 +19,7 @@ export default function About() {
           </div>
           <div className="grid gap-4">
             {highlights.map(([num, title, text]) => (
-              <div key={num} className="glass rounded-2xl p-6 border-white/10 hover:border-purple-400/30 transition">
+              <motion.div key={num} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} initial={reduceMotion ? false : { opacity: 0, y: 18 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.5, delay: Number(num) * 0.04 }} whileTap={reduceMotion ? undefined : { scale: 0.985 }} className="glass rounded-2xl p-6 border-white/10 hover:border-purple-400/30 active:border-cyan-300/40 transition">
                 <span className="text-xs font-mono text-purple-300">{num}</span>
                 <h3 className="text-xl font-bold mt-2">{title}</h3>
                 <p className="text-gray-400 mt-2 leading-6">{text}</p>
