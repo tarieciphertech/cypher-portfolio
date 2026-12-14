@@ -6,7 +6,7 @@ import SectionTitle from "./SectionTitle";
 function ProjectPreview({ project }) {
   const [fallback, setFallback] = useState(false);
   const previewUrl = project.liveUrl
-    ? `https://image.thum.io/get/width/1200/crop/720/noanimate/${project.liveUrl}`
+    ? `https://image.thum.io/get/width/1200/crop/720/maxAge/24/noanimate/${project.liveUrl}`
     : project.image;
 
   return (
@@ -26,7 +26,7 @@ function ProjectPreview({ project }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Live site capture</span>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Live-site preview</span>
           </>
         ) : (
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/75">In development</span>
