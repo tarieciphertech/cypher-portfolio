@@ -24,7 +24,7 @@ export default function About() {
                 <span className="text-xs font-mono text-purple-300">{num}</span>
                 <h3 className="text-xl font-bold mt-2">{title}</h3>
                 <p className="text-gray-400 mt-2 leading-6">{text}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
