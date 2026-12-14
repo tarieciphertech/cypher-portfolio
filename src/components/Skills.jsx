@@ -86,7 +86,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="relative overflow-hidden border-y border-white/5 bg-[#080611] px-6 py-28">
-      <div className="pointer-events-none absolute -left-40 top-24 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[120px]" />
+      <style>{`\n        @keyframes tech-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }\n        .tech-marquee-track { animation: tech-marquee 30s linear infinite; will-change: transform; }\n        .group\\/marquee:hover .tech-marquee-track { animation-play-state: paused; }\n        @media (prefers-reduced-motion: reduce) { .tech-marquee-track { animation: none !important; } }\n      `}</style>\n      <div className="pointer-events-none absolute -left-40 top-24 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-violet-500/[0.08] blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl">
@@ -124,28 +124,28 @@ export default function Skills() {
                 <p className="text-xs text-gray-500">{group.description}</p>
               </motion.div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
-                {group.technologies.map(([name, slug, color], index) => (
-                  <motion.div
-                    key={name}
-                    initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.97 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.48, delay: reduceMotion ? 0 : (index % 6) * 0.055, ease: [0.19, 1, 0.22, 1] }}
-                    whileHover={reduceMotion ? undefined : { y: -6, scale: 1.025 }}
-                    whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                    className="group relative flex min-h-[88px] items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.035] px-3 py-4 transition-colors duration-300 hover:border-cyan-300/35 hover:bg-white/[0.075] sm:px-4"
-                  >
-                    <div
-                      className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-20"
-                      style={{ backgroundColor: color }}
-                    />
-                    <TechMark name={name} slug={slug} color={color} />
-                    <span className="relative text-xs font-medium leading-tight text-gray-300 transition-colors group-hover:text-white sm:text-sm">
-                      {name}
-                    </span>
-                  </motion.div>
-                ))}
+              <div className="group/marquee relative -mx-6 overflow-hidden py-2 sm:mx-0">
+                <div
+                  className={`flex w-max gap-3 px-3 sm:px-0 ${reduceMotion ? "" : "tech-marquee-track"}`}
+                  style={reduceMotion ? undefined : { animationDuration: `${Math.max(24, group.technologies.length * 5)}s` }}
+                >
+                  {[...group.technologies, ...group.technologies].map(([name, slug, color], index) => (
+                    <motion.div
+                      key={`${name}-${index}`}
+                      whileHover={reduceMotion ? undefined : { y: -6, scale: 1.035 }}
+                      className="group/card relative flex min-h-[88px] w-[178px] shrink-0 items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.035] px-3 py-4 transition-colors duration-300 hover:border-cyan-300/35 hover:bg-white/[0.075] sm:w-[196px] sm:px-4"
+                    >
+                      <div
+                        className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover/card:opacity-20"
+                        style={{ backgroundColor: color }}
+                      />
+                      <TechMark name={name} slug={slug} color={color} />
+                      <span className="relative text-xs font-medium leading-tight text-gray-300 transition-colors group-hover/card:text-white sm:text-sm">
+                        {name}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
