@@ -32,6 +32,24 @@ body {
 
 a { transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease; }
 
+.ambient-orb-cyan { animation: ambient-drift-cyan 18s ease-in-out infinite alternate; }
+.ambient-orb-purple { animation: ambient-drift-purple 22s ease-in-out infinite alternate; }
+.typing-caret { animation: caret-blink 1s steps(2, start) infinite; }
+
+@keyframes ambient-drift-cyan {
+  from { transform: translate3d(0, 0, 0) scale(.96); }
+  to { transform: translate3d(-42px, 30px, 0) scale(1.06); }
+}
+@keyframes ambient-drift-purple {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(48px, -28px, 0) scale(1.08); }
+}
+@keyframes caret-blink { to { opacity: 0; } }
+
+@media (max-width: 768px) {
+  .ambient-orb-cyan, .ambient-orb-purple { animation-duration: 28s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
