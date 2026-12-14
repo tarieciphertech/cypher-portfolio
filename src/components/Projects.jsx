@@ -1,49 +1,93 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { projects } from "../data/profile";
 import SectionTitle from "./SectionTitle";
+
+function ProjectPreview({ project }) {
+  const [fallback, setFallback] = useState(false);
+  const previewUrl = project.liveUrl
+    ? `https://image.thum.io/get/width/1200/crop/720/noanimate/${project.liveUrl}`
+    : project.image;
+
+  return (
+    <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/10] overflow-hidden rounded-t-[1.35rem] bg-[#0b0b12]">
+      <img
+        src={fallback ? project.image : previewUrl}
+        alt={`${project.title} live website preview`}
+        loading="lazy"
+        onError={() => { if (!fallback) setFallback(true); }}
+        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#080611] via-[#080611]/5 to-black/10" />
+      <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+        {project.liveUrl ? (
+          <>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white">Live site capture</span>
+          </>
+        ) : (
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/75">In development</span>
+        )}
+      </div>
+      <span className="absolute bottom-4 right-4 font-mono text-[10px] tracking-[0.2em] text-white/70">
+        {String(project.index).padStart(2, "0")} / 0{projects.length}
+      </span>
+    </div>
+  );
+}
 
 export default function Projects() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="projects" className="py-28 px-6">
-      <div className="max-w-7xl mx-auto">
-        <SectionTitle label="Selected Work" title="Projects built to solve real problems." />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <section id="projects" className="relative overflow-hidden px-6 py-28">
+      <div className="pointer-events-none absolute -left-48 top-1/4 h-96 w-96 rounded-full bg-cyan-500/[0.055] blur-[130px]" />
+      <div className="pointer-events-none absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-violet-500/[0.07] blur-[140px]" />
+      <div className="relative mx-auto max-w-7xl">
+        <SectionTitle label="Selected Work" title="Real products. Live experiences. Built to solve problems." />
+        <div className="mb-10 flex flex-col gap-3 border-b border-white/10 pb-7 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-2xl text-sm leading-7 text-gray-400">
+            Explore working websites and platforms. Live projects use fresh visual captures from their published URLs, so the showcase reflects the actual products rather than generic stock imagery.
+          </p>
+          <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300/80">Selected work · 2024—26</span>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
             <motion.article
-              initial={reduceMotion ? false : { opacity: 0, y: 34, scale: 0.985 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: index * 0.07, ease: [0.19, 1, 0.22, 1] }}
-              whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012 }}
-              whileTap={reduceMotion ? undefined : { scale: 0.99 }}
-              className="group glass rounded-3xl p-7 flex flex-col min-h-[390px] border-white/10 hover:border-cyan-400/30 transition-colors"
               key={project.title}
+              initial={reduceMotion ? false : { opacity: 0, y: 38, scale: 0.975 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.16 }}
+              transition={{ duration: 0.68, delay: index * 0.075, ease: [0.19, 1, 0.22, 1] }}
+              whileHover={reduceMotion ? undefined : { y: -8 }}
+              className="group glass flex min-h-[510px] flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.09] p-6 transition-colors duration-300 hover:border-cyan-300/35 hover:bg-white/[0.055]"
             >
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <span className="text-xs uppercase tracking-[0.2em] text-cyan-300">{project.category}</span>
-                <span className="text-xs text-gray-500">{project.status}</span>
+              <ProjectPreview project={{ ...project, index: index + 1 }} />
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.19em] text-cyan-300">{project.category}</span>
+                <span className="text-[10px] text-gray-500">{project.status}</span>
               </div>
-              <div className="relative -mx-7 -mt-7 mb-7 h-48 overflow-hidden rounded-t-[2rem] bg-white/5">
-                <img src={project.image} alt={`${project.title} project preview`} loading="lazy" className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-transparent" />
-              </div>
-              <h3 className="text-2xl font-bold mb-4 group-hover:text-cyan-300 transition">{project.title}</h3>
-              <p className="text-gray-400 leading-7 flex-1">{project.desc}</p>
-              <div className="flex flex-wrap gap-2 mt-6">
+              <h3 className="mb-3 text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200">{project.title}</h3>
+              <p className="flex-1 text-sm leading-7 text-gray-400">{project.desc}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
-                  <span key={item} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">{item}</span>
+                  <span key={item} className="rounded-full border border-white/10 bg-white/[0.045] px-3 py-1.5 text-[10px] text-gray-300">{item}</span>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-3 mt-7 pt-5 border-t border-white/10 text-sm font-semibold">
-                {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="text-cyan-300 hover:text-white transition">
-                    Live preview ↗
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+                {project.liveUrl ? (
+                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-300 transition-colors hover:text-white">
+                    Explore live project <span aria-hidden="true">↗</span>
                   </a>
+                ) : (
+                  <span className="text-xs font-medium text-gray-500">Currently in development</span>
                 )}
                 {project.sourceUrl && (
-                  <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-white transition">
+                  <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="text-xs font-medium text-gray-500 transition-colors hover:text-white">
                     Source code ↗
                   </a>
                 )}
