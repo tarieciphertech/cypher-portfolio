@@ -7,7 +7,8 @@ const highlights = [
   ["03", "Protect", "Security-minded engineering and practical system hardening."],
 ];
 
-export default function About() {\n  const reduceMotion = useReducedMotion();
+export default function About() {
+  const reduceMotion = useReducedMotion();
   return (
     <section id="about" className="py-28 px-6">
       <div className="max-w-7xl mx-auto">
