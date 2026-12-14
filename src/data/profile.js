@@ -39,7 +39,7 @@ export const projects = [
     desc: "A fitness marketplace foundation built for the Zimbabwean market, with a hybrid marketplace approach and a modern Next.js application.",
     stack: ["Next.js", "React", "Supabase", "TypeScript"],
     status: "Preview",
-    liveUrl: "https://fit-district.vercel.app",
+    liveUrl: "https://fitdistrict.synexistech.co.zw",
     sourceUrl: "https://github.com/Moyoshelton/fit-district"
   },
   {
