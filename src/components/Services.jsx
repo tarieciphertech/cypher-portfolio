@@ -1,16 +1,26 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import {
+  Braces,
+  Cloud,
+  Code2,
+  LifeBuoy,
+  Network,
+  ShieldCheck,
+  Terminal,
+  Workflow,
+} from "lucide-react";
 import SectionTitle from "./SectionTitle";
 
 const services = [
-  { name: "Web Development", tone: "from-cyan-400/20 via-blue-500/10" },
-  { name: "Business Systems", tone: "from-violet-400/20 via-indigo-500/10" },
-  { name: "Python APIs", tone: "from-blue-400/20 via-sky-500/10" },
-  { name: "Cybersecurity", tone: "from-emerald-400/20 via-teal-500/10" },
-  { name: "Linux", tone: "from-sky-400/20 via-cyan-500/10" },
-  { name: "Cloud", tone: "from-indigo-400/20 via-violet-500/10" },
-  { name: "Networking", tone: "from-cyan-400/20 via-teal-500/10" },
-  { name: "IT Support", tone: "from-fuchsia-400/20 via-violet-500/10" },
+  { name: "Web Development", icon: Code2, tone: "from-cyan-400/20 via-blue-500/10", accent: "#67e8f9" },
+  { name: "Business Systems", icon: Workflow, tone: "from-violet-400/20 via-indigo-500/10", accent: "#c4b5fd" },
+  { name: "Python APIs", icon: Braces, tone: "from-blue-400/20 via-sky-500/10", accent: "#7dd3fc" },
+  { name: "Cybersecurity", icon: ShieldCheck, tone: "from-emerald-400/20 via-teal-500/10", accent: "#6ee7b7" },
+  { name: "Linux", icon: Terminal, tone: "from-sky-400/20 via-cyan-500/10", accent: "#7dd3fc" },
+  { name: "Cloud", icon: Cloud, tone: "from-indigo-400/20 via-violet-500/10", accent: "#a5b4fc" },
+  { name: "Networking", icon: Network, tone: "from-cyan-400/20 via-teal-500/10", accent: "#67e8f9" },
+  { name: "IT Support", icon: LifeBuoy, tone: "from-fuchsia-400/20 via-violet-500/10", accent: "#e9a8ff" },
 ];
 
 function ServiceCard({ service, index, scrollYProgress, reduceMotion }) {
@@ -19,6 +29,7 @@ function ServiceCard({ service, index, scrollYProgress, reduceMotion }) {
   const scale = useTransform(scrollYProgress, [start, end], [1, 0.975]);
   const y = useTransform(scrollYProgress, [start, end], [0, -8]);
   const opacity = useTransform(scrollYProgress, [start, end], [1, 0.96]);
+  const Icon = service.icon;
 
   return (
     <motion.article
@@ -29,20 +40,33 @@ function ServiceCard({ service, index, scrollYProgress, reduceMotion }) {
         y: reduceMotion ? 0 : y,
         opacity: reduceMotion ? 1 : opacity,
       }}
-      className="group sticky mb-5 flex min-h-[190px] items-center overflow-hidden rounded-3xl border border-white/10 bg-[#090b13]/[0.97] px-7 py-8 shadow-[0_28px_90px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-500 hover:border-cyan-200/30 hover:shadow-[0_30px_90px_rgba(0,0,0,0.65),0_0_38px_rgba(34,211,238,0.08)] sm:min-h-[210px] sm:px-12"
+      className="group sticky mb-5 flex min-h-[190px] items-center overflow-hidden rounded-3xl border border-white/10 bg-[#090b13]/[0.97] px-6 py-7 shadow-[0_28px_90px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-500 hover:border-cyan-200/30 hover:shadow-[0_30px_90px_rgba(0,0,0,0.65),0_0_38px_rgba(34,211,238,0.08)] sm:min-h-[210px] sm:px-12"
     >
       <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${service.tone} to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100`} />
       <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-cyan-300/[0.08] blur-[90px] transition-transform duration-700 group-hover:scale-125" />
-      <div className="relative flex w-full items-center justify-between gap-6">
-        <div className="flex items-center gap-5 sm:gap-8">
-          <span className="font-mono text-sm tracking-[0.2em] text-cyan-200/70">
+      <div className="relative flex w-full items-center justify-between gap-4 sm:gap-6">
+        <div className="flex min-w-0 items-center gap-4 sm:gap-8">
+          <span className="font-mono text-xs tracking-[0.2em] text-cyan-200/70 sm:text-sm">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <motion.div
+            whileHover={reduceMotion ? undefined : { rotate: -7, scale: 1.08, y: -3 }}
+            transition={{ type: "spring", stiffness: 260, damping: 14 }}
+            className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#080d18]/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_35px_rgba(0,0,0,0.35)] sm:h-[72px] sm:w-[72px] sm:rounded-[22px]"
+            style={{ color: service.accent }}
+          >
+            <span
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{ background: `radial-gradient(circle at 50% 0%, ${service.accent}, transparent 72%)` }}
+            />
+            <Icon className="relative h-7 w-7 sm:h-9 sm:w-9" strokeWidth={1.55} aria-hidden="true" />
+            <span className="pointer-events-none absolute inset-x-3 bottom-0 h-px opacity-70" style={{ background: service.accent }} />
+          </motion.div>
+          <h3 className="text-xl font-semibold tracking-tight text-white sm:text-3xl lg:text-5xl">
             {service.name}
           </h3>
         </div>
-        <span className="font-mono text-lg text-cyan-200/70 transition-transform duration-500 group-hover:translate-x-2" aria-hidden="true">
+        <span className="shrink-0 font-mono text-lg text-cyan-200/70 transition-transform duration-500 group-hover:translate-x-2" aria-hidden="true">
           ↗
         </span>
       </div>
