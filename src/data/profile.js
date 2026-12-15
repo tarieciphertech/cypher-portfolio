@@ -69,7 +69,7 @@ export const projects = [
     desc: "An e-commerce order-management platform for SHEIN with Rejo, with customer and order records, item-level order details, proof-of-payment uploads, status tracking and an administration workflow.",
     stack: ["React", "Node.js", "PostgreSQL", "Render"],
     status: "Live",
-    liveUrl: "https://shopwithrejo.cyphertech.co.zw",
+    liveUrl: "https://shopwithrejo.co.zw",
     sourceUrl: "https://github.com/tarieciphertech/shein-with-rejo"
   },
   {
