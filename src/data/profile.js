@@ -64,6 +64,7 @@ export const projects = [
   },
   {
     title: "SHEIN with Rejo",
+    previewImage: "https://shopwithrejo.co.zw/og-image.png",
     category: "E-commerce & Order Management",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80",
     desc: "An e-commerce order-management platform for SHEIN with Rejo, with customer and order records, item-level order details, proof-of-payment uploads, status tracking and an administration workflow.",
