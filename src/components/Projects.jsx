@@ -5,9 +5,9 @@ import SectionTitle from "./SectionTitle";
 
 function ProjectPreview({ project }) {
   const [fallback, setFallback] = useState(false);
-  const previewUrl = project.liveUrl
+  const previewUrl = project.previewImage || (project.liveUrl
     ? `https://image.thum.io/get/width/1200/crop/720/maxAge/24/noanimate/${project.liveUrl}`
-    : project.image;
+    : project.image);
 
   return (
     <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/10] overflow-hidden rounded-t-[1.35rem] bg-[#0b0b12]">
